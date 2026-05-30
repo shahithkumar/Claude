@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Basics · Interactive Learning Portal</title>
+<meta name="description" content="Interactive AI Basics Course — Tokens, Context, Hallucination, AI Landscape 2026, Claude Deep Dive, Industry Playbook, Quick Start Guide"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="brand"></div>
+
+  <nav class="nav-menu">
+    <button class="nav-item active" data-panel="how" id="nav-how">
+      <span class="nav-item-icon">🧠</span>
+      <div>
+        <div>How AI Works</div>
+        <div style="font-size:0.7rem;color:var(--text-dark);margin-top:2px">Tokens · Context · Hallucination</div>
+      </div>
+    </button>
+    <button class="nav-item" data-panel="landscape" id="nav-landscape">
+      <span class="nav-item-icon">🗺️</span>
+      <div>
+        <div>AI Landscape 2026</div>
+        <div style="font-size:0.7rem;color:var(--text-dark);margin-top:2px">4 Waves · Ecosystem · Big 3</div>
+      </div>
+    </button>
+    <button class="nav-item" data-panel="claude" id="nav-claude">
+      <span class="nav-item-icon">✦</span>
+      <div>
+        <div>Claude Deep Dive</div>
+        <div style="font-size:0.7rem;color:var(--text-dark);margin-top:2px">Models · Features · Interface</div>
+      </div>
+    </button>
+    <button class="nav-item" data-panel="industry" id="nav-industry">
+      <span class="nav-item-icon">💼</span>
+      <div>
+        <div>Industry Playbook</div>
+        <div style="font-size:0.7rem;color:var(--text-dark);margin-top:2px">Use cases + prompts by domain</div>
+      </div>
+    </button>
+    <button class="nav-item" data-panel="start" id="nav-start">
+      <span class="nav-item-icon">🚀</span>
+      <div>
+        <div>Quick Start</div>
+        <div style="font-size:0.7rem;color:var(--text-dark);margin-top:2px">Set up your first Project</div>
+      </div>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="footer-info">
+      <div class="footer-avatar">🎓</div>
+      <div class="footer-text">
+        <div class="footer-title">AI Basics · Class 1</div>
+        <div class="footer-subtitle">5 Modules · 2026 Edition</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN WRAPPER -->
+<div class="main-wrapper">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="page-title">
+      <span class="header-accent" id="page-accent">MODULE 1</span>
+    </div>
+    <div class="header-actions">
+      <button class="action-btn" onclick="window.open('https://claude.ai','_blank')">
+        ✦ Open Claude.ai
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENT BODY -->
+  <div class="content-body">
+
+    <!-- ===================== PANEL 1: HOW AI WORKS ===================== -->
+    <section class="panel active" id="panel-how">
+      <p class="lead-p">Modern AI is built on a few foundational mechanics. Understand these and you understand <em>everything</em> about how language models behave — and how to get the best out of them.</p>
+
+      <!-- Sub-topic pills -->
+      <div class="subtabs-container">
+        <button class="subtab active" data-subpanel="tokens" data-parent="how">🪙 Tokens</button>
+        <button class="subtab" data-subpanel="context" data-parent="how">🖼️ Context Window</button>
+        <button class="subtab" data-subpanel="hallucination" data-parent="how">⚠️ Hallucination</button>
+        <button class="subtab" data-subpanel="temperature" data-parent="how">🌡️ Temperature</button>
+      </div>
+
+      <!-- TOKENS -->
+      <div class="subpanel active" id="subpanel-tokens">
+        <div class="grid-2">
+          <div class="card card-cyan">
+            <div class="card-header">
+              <div class="card-title"><span class="card-icon">🪙</span>What Is a Token?</div>
+            </div>
+            <p class="card-p">AI doesn't read words — it reads <strong style="color:var(--accent-cyan)">tokens</strong>. A token is roughly 4 characters or ¾ of a word. Every prompt you send and every reply you get is measured in tokens.</p>
+            <div style="display:flex;gap:16px;margin-top:20px">
+              <div style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px;padding:16px;flex:1;text-align:center">
+                <div style="font-family:var(--font-mono);font-size:1.5rem;font-weight:700;color:var(--accent-cyan)">1 token</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">≈ 4 characters</div>
+              </div>
+              <div style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px;padding:16px;flex:1;text-align:center">
+                <div style="font-family:var(--font-mono);font-size:1.5rem;font-weight:700;color:var(--accent-indigo)">100 tokens</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">≈ 75 words</div>
+              </div>
+              <div style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px;padding:16px;flex:1;text-align:center">
+                <div style="font-family:var(--font-mono);font-size:1.5rem;font-weight:700;color:var(--accent-emerald)">1M tokens</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">≈ 750K words</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-indigo">
+            <div class="card-header">
+              <div class="card-title"><span class="card-icon">⚡</span>Word → Token Examples</div>
+            </div>
+            <p class="card-p" style="margin-bottom:16px">Short common words are 1 token. Long or complex words split into multiple tokens.</p>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg-primary);border:1px solid var(--border-color);border-radius:6px;padding:10px 14px">
+                <span style="font-family:var(--font-mono);color:var(--text-main)">"The"</span>
+                <span style="background:rgba(99,102,241,0.15);border:1px solid var(--accent-indigo);color:#a5b4fc;padding:2px 8px;border-radius:4px;font-size:0.75rem;font-weight:700">1 token</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg-primary);border:1px solid var(--border-color);border-radius:6px;padding:10px 14px">
+                <span style="font-family:var(--font-mono);color:var(--text-main)">"don't"</span>
+                <span style="background:rgba(244,63,94,0.15);border:1px solid var(--accent-rose);color:#fca5a5;padding:2px 8px;border-radius:4px;font-size:0.75rem;font-weight:700">3 tokens</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg-primary);border:1px solid var(--border-color);border-radius:6px;padding:10px 14px">
+                <span style="font-family:var(--font-mono);color:var(--text-main)">"uncharacteristically"</span>
+                <span style="background:rgba(139,92,246,0.15);border:1px solid var(--accent-purple);color:#c084fc;padding:2px 8px;border-radius:4px;font-size:0.75rem;font-weight:700">6 tokens</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-emerald">
+          <div class="card-header">
+            <div class="card-title"><span class="card-icon">🔬</span>Live Tokenizer Simulator</div>
+            <span style="font-size:0.75rem;color:var(--text-muted)">Type any sentence to see how it tokenizes</span>
+          </div>
+          <div class="tokenizer-container">
+            <textarea class="tokenizer-textarea" id="tokenizer-input" placeholder="Type a sentence here… e.g. The quick brown fox jumps over the lazy dog.">The quick brown fox jumps over the lazy dog.</textarea>
+            <div class="tokenizer-stats">
+              <div class="stat-pill">Words: <span class="stat-value" id="word-count">9</span></div>
+              <div class="stat-pill">Est. Tokens: <span class="stat-value" id="token-count">11</span></div>
+              <div class="stat-pill">Characters: <span class="stat-value" id="char-count">44</span></div>
+              <div class="stat-pill">Approx Cost (GPT-4): <span class="stat-value" id="cost-est">$0.00011</span></div>
+            </div>
+            <div class="tokenizer-visual" id="tokenizer-visual"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTEXT WINDOW -->
+      <div class="subpanel" id="subpanel-context">
+        <div class="grid-2">
+          <div class="card card-cyan">
+            <div class="card-header">
+              <div class="card-title"><span class="card-icon">🖼️</span>What Is a Context Window?</div>
+            </div>
+            <p class="card-p">The context window is the AI's active working memory — everything it can "see" in one conversation. Once you exceed it, the model forgets earlier parts of your conversation.</p>
+            <p class="card-p" style="margin-top:12px">Think of it as the AI's desk: the bigger the desk, the more documents it can work with at once.</p>
+          </div>
+          <div class="card card-indigo">
+            <div class="card-header">
+              <div class="card-title"><span class="card-icon">📐</span>What Fills The Context?</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+              <div style="display:flex;align-items:center;gap:12px"><div style="width:12px;height:12px;background:var(--accent-sky);border-radius:2px"></div><span class="card-p">System Instructions (your Project config)</span></div>
+              <div style="display:flex;align-items:center;gap:12px"><div style="width:12px;height:12px;background:var(--accent-indigo);border-radius:2px"></div><span class="card-p">Uploaded PDFs / Documents</span></div>
+              <div style="display:flex;align-items:center;gap:12px"><div style="width:12px;height:12px;background:var(--accent-purple);border-radius:2px"></div><span class="card-p">Your prompt text</span></div>
+              <div style="display:flex;align-items:center;gap:12px"><div style="width:12px;height:12px;background:var(--accent-cyan);border-radius:2px"></div><span class="card-p">AI replies so far</span></div>
+              <div style="display:flex;align-items:center;gap:12px"><div style="width:12px;height:12px;background:var(--accent-emerald);border-radius:2px"></div><span class="card-p">Follow-up messages</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-purple">
+          <div class="card-header">
+            <div class="card-title"><span class="card-icon">📊</span>2026 Context Window Sizes</div>
+          </div>
+          <div class="memory-bar-wrapper" id="context-bars">
+            <div class="memory-bar-item">
+              <div class="memory-label" style="color:var(--accent-indigo)">Claude Sonnet 4.6</div>
+              <div class="memory-bar-outer">
+                <div class="memory-bar-inner bg-accent-indigo" style="width:0%" data-width="90%"></div>
+              </div>
+              <div class="memory-value" style="color:var(--accent-indigo)">1M tokens</div>
+            </div>
+            <div class="memory-bar-item">
+              <div class="memory-label" style="color:var(--accent-sky)">Gemini 3</div>
+              <div class="memory-bar-outer">
+                <div class="memory-bar-inner bg-accent-sky" style="width:0%" data-width="90%"></div>
+              </div>
+              <div class="memory-value" style="color:var(--accent-sky)">1M tokens</div>
+            </div>
+            <div class="memory-bar-item">
+              <div class="memory-label" style="color:var(--accent-emerald)">GPT-5.5</div>
+              <div class="memory-bar-outer">
+                <div class="memory-bar-inner bg-accent-cyan" style="width:0%" data-width="35%"></div>
+              </div>
+              <div class="memory-value" style="color:var(--accent-emerald)">128K tokens</div>
+            </div>
+            <div class="memory-bar-item">
+              <div class="memory-label" style="color:var(--accent-purple)">Claude Haiku 4.5</div>
+              <div class="memory-bar-outer">
+                <div class="memory-bar-inner bg-accent-purple" style="width:0%" data-width="30%"></div>
+              </div>
+              <div class="memory-value" style="color:var(--accent-purple)">100K tokens</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px">
+            <div style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px;padding:16px">
+              <div style="font-size:0.7rem;text-transform:uppercase;font-weight:700;color:var(--accent-indigo);margin-bottom:8px">1M Tokens Is Equivalent To</div>
+              <div style="font-size:0.85rem;color:var(--text-muted);line-height:1.8">
+                📚 5–6 full novels<br>
+                📄 750,000 words<br>
+                🗂️ ~1,000 page PDF report<br>
+                📧 10,000+ emails
+              </div>
+            </div>
+            <div style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px;padding:16px">
+              <div style="font-size:0.7rem;text-transform:uppercase;font-weight:700;color:var(--accent-amber);margin-bottom:8px">Pro Tip</div>
+              <div style="font-size:0.85rem;color:var(--text-muted);line-height:1.8">Start a <strong style="color:var(--text-main)">new conversation</strong> when switching topics. Fresh context = better focus = better output quality.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALLUCINATION -->
+      <div class="subpanel" id="subpanel-hallucination">
+        <div class="card card-rose" style="margin-bottom:24px">
+          <div style="display:flex;align-items:flex-start;gap:20px">
+            <span style="font-size:2.5rem">⚠️</span>
+            <div>
+              <div style="font-family:var(--font-header);font-weight:700;font-size:1.25rem;color:var(--text-main);margin-bottom:8px">What Is AI Hallucination?</div>
+              <p class="card-p" style="font-size:0.95rem;line-height:1.7">AI hallucination = the model generates <strong style="color:var(--accent-rose)">incorrect or fabricated information</strong> with the exact same confident tone as accurate information. It happens because LLMs predict mathematically <em>likely</em> words — not absolute truths.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-cyan">
+            <div class="card-header">
+              <div class="card-title"><span class="card-icon">🎯</span>Pattern Completion</div>
+            </div>
+            <p class="card-p">AI predicts likely next tokens — not facts. It fills gaps with what "sounds right" based on training patterns.</p>
+          </div>
+          <div class="card card-amber">
+            <div class="card-header">
+              <div class="card-title"><span class="card-icon">📚</span>Training Data Gaps</div>
+            </div>
+            <p class="card-p">If the answer wasn't in training data, AI invents a plausible-sounding response rather than saying "I don't know."</p>
+          </div>
+          <div class="card card-purple">
+            <div class="card-header">
+              <div class="card-title"><span class="card-icon">🌡️</span>High Temperature</div>
+            </div>
+            <p class="card-p">More creativity = more randomness = higher chance of fabricating details that aren't grounded in fact.</p>
+          </div>
+          <div class="card card-indigo">
+            <div class="card-header">
+              <div class="card-title"><span class="card-icon">📅</span>Knowledge Cutoff</div>
+            </div>
+            <p class="card-p">Events after the training cutoff are unknown, but the model may still attempt to answer with invented details.</p>
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--bg-secondary);border-color:var(--accent-emerald);border-left:4px solid var(--accent-emerald)">
+          <div class="card-title" style="margin-bottom:16px">✅ How To Minimize Hallucination</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+            <div style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px;padding:16px">
+              <div style="font-weight:700;color:var(--accent-emerald);margin-bottom:6px;font-size:0.85rem">Use Lower Temperature</div>
+              <p class="card-p">Set temp to 0.0–0.3 for factual tasks — legal, finance, research.</p>
+            </div>
+            <div style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px;padding:16px">
+              <div style="font-weight:700;color:var(--accent-emerald);margin-bottom:6px;font-size:0.85rem">Enable Web Search</div>
+              <p class="card-p">Toggle search ON for current events, recent data, and facts that change.</p>
+            </div>
+            <div style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px;padding:16px">
+              <div style="font-weight:700;color:var(--accent-emerald);margin-bottom:6px;font-size:0.85rem">Ask It To Cite</div>
+              <p class="card-p">Append "cite your sources" or "flag any uncertain claims" to your prompt.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEMPERATURE -->
+      <div class="subpanel" id="subpanel-temperature">
+        <div class="card card-amber" style="margin-bottom:24px">
+          <div class="card-header">
+            <div class="card-title"><span class="card-icon">🌡️</span>What Is Temperature?</div>
+          </div>
+          <p class="card-p">Temperature controls how <strong style="color:var(--accent-amber)">random or creative</strong> the AI's word choices are. Low = deterministic and factual. High = creative and surprising. Most professional tasks live between 0.3–0.7.</p>
+        </div>
+
+        <div class="card card-cyan" style="margin-bottom:24px">
+          <div class="card-header">
+            <div class="card-title"><span class="card-icon">🎚️</span>Interactive Temperature Slider</div>
+          </div>
+          <div class="temp-container">
+            <div class="temp-control">
+              <span style="font-size:0.75rem;color:var(--text-2);font-family:var(--font-mono)">0.0</span>
+              <input type="range" class="temp-slider" id="temp-slider" min="0" max="10" value="5" step="1" style="background:linear-gradient(to right,#fff 50%,#242424 50%)"/>
+              <span style="font-size:0.75rem;color:var(--text-2);font-family:var(--font-mono)">1.0</span>
+              <div class="temp-badge" id="temp-value">0.5</div>
+            </div>
+            <div class="temp-profile-card" id="temp-profile">
+              <div class="temp-profile-title" id="temp-title">Balanced</div>
+              <div class="temp-profile-desc" id="temp-desc">Best for professional writing, reports, and emails that need both quality and some creativity.</div>
+              <div class="temp-metric-row">
+                <div class="temp-metric-item">✅ Use for: <strong id="temp-use">Professional writing, reports, emails</strong></div>
+                <div class="temp-metric-item" style="margin-left:24px">🚫 Avoid for: <strong id="temp-avoid">Pure research tasks</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card card-sky">
+            <div style="font-family:var(--font-mono);font-size:1.5rem;font-weight:700;color:var(--accent-sky);margin-bottom:8px">0.0</div>
+            <div style="font-weight:700;color:var(--text-main);margin-bottom:8px">Deterministic</div>
+            <p class="card-p">Same input → same output every time. Perfect for compliance, legal, and financial reports.</p>
+            <div style="margin-top:12px;font-size:0.75rem;color:var(--accent-sky);font-style:italic">"What are the key clauses in this contract?"</div>
+          </div>
+          <div class="card card-amber">
+            <div style="font-family:var(--font-mono);font-size:1.5rem;font-weight:700;color:var(--accent-amber);margin-bottom:8px">0.5</div>
+            <div style="font-weight:700;color:var(--text-main);margin-bottom:8px">Balanced</div>
+            <p class="card-p">The sweet spot for 90% of professional use. Coherent writing with natural variation.</p>
+            <div style="margin-top:12px;font-size:0.75rem;color:var(--accent-amber);font-style:italic">"Write a client proposal for our Q3 campaign"</div>
+          </div>
+          <div class="card card-rose">
+            <div style="font-family:var(--font-mono);font-size:1.5rem;font-weight:700;color:var(--accent-rose);margin-bottom:8px">1.0</div>
+            <div style="font-weight:700;color:var(--text-main);margin-bottom:8px">Creative</div>
+            <p class="card-p">Unpredictable and imaginative. Great for brainstorming but risky for facts.</p>
+            <div style="margin-top:12px;font-size:0.75rem;color:var(--accent-rose);font-style:italic">"Generate 20 tagline ideas for our product launch"</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PANEL 2: AI LANDSCAPE 2026 ===================== -->
+    <section class="panel" id="panel-landscape">
+      <p class="lead-p">The AI space has exploded. This module maps <strong>where we are</strong>, who the key players are, and how to choose the right tool for the right task.</p>
+
+      <div class="subtabs-container">
+        <button class="subtab active" data-subpanel="waves" data-parent="landscape">🌊 4 Waves of AI</button>
+        <button class="subtab" data-subpanel="ecosystem" data-parent="landscape">🏗️ Ecosystem Map</button>
+        <button class="subtab" data-subpanel="big3" data-parent="landscape">⚖️ Big 3 Comparison</button>
+        <button class="subtab" data-subpanel="matrix" data-parent="landscape">🎯 Decision Matrix</button>
+      </div>
+
+      <!-- 4 WAVES -->
+      <div class="subpanel active" id="subpanel-waves">
+        <div class="timeline" id="waves-timeline">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- ECOSYSTEM MAP -->
+      <div class="subpanel" id="subpanel-ecosystem">
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <!-- Foundation Layer -->
+          <div class="card card-amber">
+            <div class="card-header">
+              <div class="card-title">🏛️ Foundation Layer <span style="font-size:0.75rem;color:var(--text-muted);font-family:var(--font-ui);font-weight:400;margin-left:8px">The raw intelligence engines</span></div>
+            </div>
+            <div class="grid-4" id="foundation-grid"><!-- Filled by JS --></div>
+          </div>
+
+          <!-- Application Layer -->
+          <div class="card card-sky">
+            <div class="card-header">
+              <div class="card-title">⚙️ Application Layer <span style="font-size:0.75rem;color:var(--text-muted);font-family:var(--font-ui);font-weight:400;margin-left:8px">Tools built on foundation models</span></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px" id="app-layer-grid"><!-- Filled by JS --></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIG 3 COMPARISON -->
+      <div class="subpanel" id="subpanel-big3">
+        <div class="grid-3" id="big3-grid"><!-- Filled by JS --></div>
+      </div>
+
+      <!-- DECISION MATRIX -->
+      <div class="subpanel" id="subpanel-matrix">
+        <div class="table-filter-bar">
+          <div class="search-input-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="matrix-search" placeholder="Search tasks… e.g. contract, report, automate"/>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="premium-table" id="matrix-table">
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Best AI Tool</th>
+                <th>Why It Wins</th>
+                <th>Alternatives</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"><!-- Filled by JS --></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PANEL 3: CLAUDE DEEP DIVE ===================== -->
+    <section class="panel" id="panel-claude">
+      <p class="lead-p">Claude by Anthropic is the core tool of this course. Here's everything you need to know — from which model to use, to the features that give you a professional edge.</p>
+
+      <div class="subtabs-container">
+        <button class="subtab active" data-subpanel="modeltiers" data-parent="claude">📊 Model Tiers</button>
+        <button class="subtab" data-subpanel="keyfeatures" data-parent="claude">🔧 Key Features</button>
+        <button class="subtab" data-subpanel="interfaces" data-parent="claude">💻 Interfaces</button>
+        <button class="subtab" data-subpanel="pricing" data-parent="claude">💳 Free vs Pro</button>
+      </div>
+
+      <!-- MODEL TIERS -->
+      <div class="subpanel active" id="subpanel-modeltiers">
+        <div style="display:flex;flex-direction:column;gap:20px" id="model-tiers-list"><!-- Filled by JS --></div>
+        <div class="card card-amber" style="margin-top:24px">
+          <div class="card-title" style="margin-bottom:16px">🎯 Which Model Right Now?</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+            <div style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px;padding:14px">
+              <div style="font-size:0.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px">Free tier user</div>
+              <div style="font-size:0.85rem;font-weight:600;color:var(--text-main)">Sonnet 4.6 (default)</div>
+            </div>
+            <div style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px;padding:14px">
+              <div style="font-size:0.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px">Pro plan ($20/mo)</div>
+              <div style="font-size:0.85rem;font-weight:600;color:var(--text-main)">Sonnet for daily + Opus for complex</div>
+            </div>
+            <div style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px;padding:14px">
+              <div style="font-size:0.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px">API developer</div>
+              <div style="font-size:0.85rem;font-weight:600;color:var(--text-main)">All models via API</div>
+            </div>
+            <div style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px;padding:14px">
+              <div style="font-size:0.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px">Enterprise team</div>
+              <div style="font-size:0.85rem;font-weight:600;color:var(--text-main)">Custom via Bedrock/Vertex</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KEY FEATURES -->
+      <div class="subpanel" id="subpanel-keyfeatures">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" id="features-grid"><!-- Filled by JS --></div>
+      </div>
+
+      <!-- INTERFACES -->
+      <div class="subpanel" id="subpanel-interfaces">
+        <div class="grid-3" id="interfaces-grid"><!-- Filled by JS --></div>
+      </div>
+
+      <!-- PRICING -->
+      <div class="subpanel" id="subpanel-pricing">
+        <div class="table-container">
+          <table class="premium-table" id="pricing-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Free Tier</th>
+                <th>Pro Plan ($20/mo)</th>
+              </tr>
+            </thead>
+            <tbody id="pricing-tbody"><!-- Filled by JS --></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PANEL 4: INDUSTRY PLAYBOOK ===================== -->
+    <section class="panel" id="panel-industry">
+      <p class="lead-p">Expert, domain-specific AI use cases with full copy-paste ready prompts. Pick your domain, identify the trigger, run the prompt.</p>
+
+      <div class="playbook-layout">
+        <!-- Domain Sidebar -->
+        <div class="playbook-sidebar" id="playbook-sidebar"><!-- Filled by JS --></div>
+
+        <!-- Playbook Pane -->
+        <div class="playbook-pane" id="playbook-pane">
+          <div style="display:flex;align-items:center;justify-content:center;height:200px;color:var(--text-muted)">
+            Select a domain from the left to view prompts
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PANEL 5: QUICK START ===================== -->
+    <section class="panel" id="panel-start">
+      <p class="lead-p">Get your AI setup running in under 20 minutes. Follow these steps in order — each one builds on the last.</p>
+
+      <div class="progress-card">
+        <div class="progress-header">
+          <div class="progress-title-wrapper">
+            <div class="progress-card-title">Setup Progress</div>
+            <div class="progress-card-desc">Check off each step as you complete it</div>
+          </div>
+          <div class="progress-percent" id="progress-pct">0%</div>
+        </div>
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="step-checklist" id="step-checklist"><!-- Filled by JS --></div>
+    </section>
+
+  </div><!-- /content-body -->
+</div><!-- /main-wrapper -->
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
